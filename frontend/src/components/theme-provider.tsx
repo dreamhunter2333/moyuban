@@ -11,7 +11,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDark ? '#09090b' : '#fbfbfb');
+      themeMeta.setAttribute('content', isDark ? '#161813' : '#f3f3ea');
     }
   }, [isDark]);
 

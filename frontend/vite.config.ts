@@ -22,8 +22,8 @@ export default defineConfig({
         name: '摸鱼办',
         short_name: '摸鱼办',
         description: '摸鱼办 - 一个集成各种工具的在线网站',
-        theme_color: '#fbfbfb',
-        background_color: '#fbfbfb',
+        theme_color: '#f3f3ea',
+        background_color: '#f3f3ea',
         display: 'standalone',
         icons: [
           {
