@@ -169,3 +169,4 @@ cython_debug/
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/direction-options.json
+.agents/*.local.json
