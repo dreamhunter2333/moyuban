@@ -20,7 +20,7 @@ export function Layout() {
           </Suspense>
         </main>
         <footer className="workspace-footer">
-          <span>摸鱼办 · 一个集成各种工具的网站</span>
+          <span>摸鱼办</span>
           <a href="https://github.com/dreamhunter2333/moyuban" target="_blank" rel="noopener noreferrer">
             GitHub<span className="sr-only">（新窗口）</span>
           </a>

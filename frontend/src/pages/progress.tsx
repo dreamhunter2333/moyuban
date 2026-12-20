@@ -10,7 +10,6 @@ import { Settings, X } from 'lucide-react';
 import { useAppStore } from '@/store';
 import { cn } from '@/lib/utils';
 import { SalarySettings } from '@/components/salary-settings';
-import { PageHeading } from '@/components/page-heading';
 
 interface ProgressItemProps {
   title: string;
@@ -138,9 +137,6 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
             value={progressSettings.salary}
             onChange={(e) => setProgressSettings({ salary: Number(e.target.value) })}
           />
-          <p className="text-sm text-muted-foreground">
-            用于计算工作时段内已赚取的金额
-          </p>
         </div>
       </CardContent>
     </Card>
@@ -278,22 +274,21 @@ export function ProgressPage() {
 
   return (
     <div className="page-content">
-      <PageHeading title="时间进度" actions={
-        <>
-          <Badge variant="secondary" className="font-mono text-sm tabular-nums px-3 py-1.5 rounded-lg">
-            {formatTime(now)}
-          </Badge>
-          <Button
-            variant="outline"
-            onClick={() => setShowSettings(!showSettings)}
-            aria-expanded={showSettings}
-            aria-controls="progress-settings"
-          >
-            <Settings className="h-4 w-4 mr-2" />
-            设置
-          </Button>
-        </>
-      } />
+      <h1 className="sr-only">时间进度</h1>
+      <div className="mb-5 flex items-center justify-end gap-2.5">
+        <Badge variant="secondary" className="font-mono text-sm tabular-nums px-3 py-1.5 rounded-lg">
+          {formatTime(now)}
+        </Badge>
+        <Button
+          variant="outline"
+          onClick={() => setShowSettings(!showSettings)}
+          aria-expanded={showSettings}
+          aria-controls="progress-settings"
+        >
+          <Settings className="h-4 w-4" aria-hidden="true" />
+          设置
+        </Button>
+      </div>
 
       {showSettings && <SettingsPanel onClose={() => setShowSettings(false)} />}
 

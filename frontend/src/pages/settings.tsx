@@ -4,7 +4,6 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAppStore } from '@/store';
 import { SalarySettings } from '@/components/salary-settings';
-import { PageHeading } from '@/components/page-heading';
 
 const WEEKDAYS = [
   { value: 1, label: '周一' },
@@ -28,11 +27,11 @@ export function SettingsPage() {
 
   return (
     <div className="page-content max-w-2xl mx-auto">
-      <PageHeading title="设置" />
+      <h1 className="sr-only">设置</h1>
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">发薪日设置</CardTitle>
+            <CardTitle className="text-base">发薪日</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <SalarySettings />
@@ -41,7 +40,7 @@ export function SettingsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">工作时间设置</CardTitle>
+            <CardTitle className="text-base">工作时间</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <fieldset className="space-y-2">
@@ -97,9 +96,6 @@ export function SettingsPage() {
                 value={progressSettings.salary}
                 onChange={(e) => setProgressSettings({ salary: Number(e.target.value) })}
               />
-              <p className="text-sm text-muted-foreground">
-                用于计算工作时段内已赚取的金额
-              </p>
             </div>
           </CardContent>
         </Card>

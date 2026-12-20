@@ -1,11 +1,10 @@
 import { Fish } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { PageHeading } from '@/components/page-heading';
 
 export function AboutPage() {
   return (
     <div className="page-content max-w-2xl mx-auto">
-      <PageHeading title="关于摸鱼办" />
+      <h1 className="sr-only">关于摸鱼办</h1>
       <Card>
         <CardContent className="py-12 text-center space-y-5">
           <div className="flex justify-center">
@@ -13,13 +12,9 @@ export function AboutPage() {
               <Fish className="size-8" aria-hidden="true" />
             </div>
           </div>
-
-          <div className="space-y-1.5">
-            <p className="text-base font-medium text-foreground">摸鱼办</p>
-            <p className="text-sm text-muted-foreground">
-              这个人很懒，什么都没留下
-            </p>
-          </div>
+          <p className="text-sm text-muted-foreground">
+            这个人很懒，什么都没留下
+          </p>
         </CardContent>
       </Card>
     </div>
