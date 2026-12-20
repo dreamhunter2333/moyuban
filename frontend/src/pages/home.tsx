@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Clock3, RefreshCw, Settings2 } from 'lucide-react';
+import { ArrowRight, CalendarDays, RefreshCw, Settings2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeading } from '@/components/page-heading';
@@ -40,10 +40,7 @@ export function HomePage() {
 
   return (
     <div className="page-content">
-      <PageHeading
-        title="摸鱼日历"
-        actions={<Button asChild variant="outline"><Link to="/progress"><Clock3 aria-hidden="true" />查看时间进度</Link></Button>}
-      />
+      <PageHeading title="摸鱼日历" />
       <div className="home-layout">
         <article className="home-page" aria-label="摸鱼日历" aria-busy={loading}>
           {loading ? (
