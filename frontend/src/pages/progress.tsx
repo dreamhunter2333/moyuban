@@ -21,30 +21,32 @@ interface ProgressItemProps {
 
 function ProgressItem({ title, value, description, extra }: ProgressItemProps) {
   const getColor = (v: number) => {
-    if (v < 60) return 'bg-sky-600 dark:bg-sky-400';
-    if (v < 75) return 'bg-amber-600 dark:bg-amber-300';
-    return 'bg-primary';
+    if (v >= 85) return 'bg-success';
+    if (v >= 65) return 'bg-primary';
+    return 'bg-primary/80';
   };
 
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-base font-medium">{title}</CardTitle>
-          <Badge variant="outline">{value.toFixed(1)}%</Badge>
+      <CardHeader className="pb-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <CardTitle className="text-[0.9375rem] font-semibold tracking-tight">{title}</CardTitle>
+          <span className="font-mono text-lg font-semibold tabular-nums text-foreground">
+            {value.toFixed(1)}%
+          </span>
         </div>
         {description && (
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="text-xs text-muted-foreground">{description}</p>
         )}
       </CardHeader>
       <CardContent>
         <Progress
           aria-label={title}
           value={value}
-          className="h-3"
+          className="h-2"
           indicatorClassName={cn(getColor(value))}
         />
-        {extra && <div className="mt-2 text-sm text-muted-foreground">{extra}</div>}
+        {extra && <div className="mt-3 text-xs text-muted-foreground tabular-nums">{extra}</div>}
       </CardContent>
     </Card>
   );
@@ -278,7 +280,7 @@ export function ProgressPage() {
     <div className="page-content">
       <PageHeading title="时间进度" actions={
         <>
-          <Badge variant="secondary" className="text-sm tabular-nums px-3 py-1.5">
+          <Badge variant="secondary" className="font-mono text-sm tabular-nums px-3 py-1.5 rounded-lg">
             {formatTime(now)}
           </Badge>
           <Button
