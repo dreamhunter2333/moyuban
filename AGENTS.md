@@ -21,8 +21,7 @@
 ├── frontend/              # 当前活跃前端（React + Vite + TypeScript + Tailwind v4）
 ├── frontend-vue-backup/   # 旧版 Vue 前端备份，默认不要修改
 ├── PRODUCT.md             # 产品定位、能力范围与原则
-├── DESIGN.md              # 视觉风格、主题色板与设计规范
-└── .agents/               # 本地/通用 Agent 配置目录（*.local.json 已被 .gitignore 忽略）
+└── DESIGN.md              # 视觉风格、主题色板与设计规范
 ```
 
 ## 常用命令
