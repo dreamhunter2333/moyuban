@@ -10,7 +10,6 @@ import { Settings, X } from 'lucide-react';
 import { useAppStore } from '@/store';
 import { cn } from '@/lib/utils';
 import { SalarySettings } from '@/components/salary-settings';
-import { PageHeading } from '@/components/page-heading';
 
 interface ProgressItemProps {
   title: string;
@@ -21,30 +20,32 @@ interface ProgressItemProps {
 
 function ProgressItem({ title, value, description, extra }: ProgressItemProps) {
   const getColor = (v: number) => {
-    if (v < 60) return 'bg-sky-600 dark:bg-sky-400';
-    if (v < 75) return 'bg-amber-600 dark:bg-amber-300';
-    return 'bg-primary';
+    if (v >= 85) return 'bg-success';
+    if (v >= 65) return 'bg-primary';
+    return 'bg-primary/80';
   };
 
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-base font-medium">{title}</CardTitle>
-          <Badge variant="outline">{value.toFixed(1)}%</Badge>
+      <CardHeader className="pb-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <CardTitle className="text-[0.9375rem] font-semibold tracking-tight">{title}</CardTitle>
+          <span className="font-mono text-lg font-semibold tabular-nums text-foreground">
+            {value.toFixed(1)}%
+          </span>
         </div>
         {description && (
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="text-xs text-muted-foreground">{description}</p>
         )}
       </CardHeader>
       <CardContent>
         <Progress
           aria-label={title}
           value={value}
-          className="h-3"
+          className="h-2"
           indicatorClassName={cn(getColor(value))}
         />
-        {extra && <div className="mt-2 text-sm text-muted-foreground">{extra}</div>}
+        {extra && <div className="mt-3 text-xs text-muted-foreground tabular-nums">{extra}</div>}
       </CardContent>
     </Card>
   );
@@ -136,9 +137,6 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
             value={progressSettings.salary}
             onChange={(e) => setProgressSettings({ salary: Number(e.target.value) })}
           />
-          <p className="text-sm text-muted-foreground">
-            用于计算工作时段内已赚取的金额
-          </p>
         </div>
       </CardContent>
     </Card>
@@ -276,22 +274,21 @@ export function ProgressPage() {
 
   return (
     <div className="page-content">
-      <PageHeading title="时间进度" actions={
-        <>
-          <Badge variant="secondary" className="text-sm tabular-nums px-3 py-1.5">
-            {formatTime(now)}
-          </Badge>
-          <Button
-            variant="outline"
-            onClick={() => setShowSettings(!showSettings)}
-            aria-expanded={showSettings}
-            aria-controls="progress-settings"
-          >
-            <Settings className="h-4 w-4 mr-2" />
-            设置
-          </Button>
-        </>
-      } />
+      <h1 className="sr-only">时间进度</h1>
+      <div className="mb-5 flex items-center justify-end gap-2.5">
+        <Badge variant="secondary" className="font-mono text-sm tabular-nums px-3 py-1.5 rounded-lg">
+          {formatTime(now)}
+        </Badge>
+        <Button
+          variant="outline"
+          onClick={() => setShowSettings(!showSettings)}
+          aria-expanded={showSettings}
+          aria-controls="progress-settings"
+        >
+          <Settings className="h-4 w-4" aria-hidden="true" />
+          设置
+        </Button>
+      </div>
 
       {showSettings && <SettingsPanel onClose={() => setShowSettings(false)} />}
 

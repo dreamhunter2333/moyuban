@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays, Clock3, RefreshCw, Settings2 } from 'lucide-react';
+import { ArrowRight, CalendarDays, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { PageHeading } from '@/components/page-heading';
 import { ToolLink } from '@/components/tool-link';
 import { MarkdownContent } from '@/components/markdown-content';
 import { api } from '@/api';
@@ -40,10 +39,7 @@ export function HomePage() {
 
   return (
     <div className="page-content">
-      <PageHeading
-        title="摸鱼日历"
-        actions={<Button asChild variant="outline"><Link to="/progress"><Clock3 aria-hidden="true" />查看时间进度</Link></Button>}
-      />
+      <h1 className="sr-only">摸鱼日历</h1>
       <div className="home-layout">
         <article className="home-page" aria-label="摸鱼日历" aria-busy={loading}>
           {loading ? (
@@ -70,12 +66,11 @@ export function HomePage() {
         <aside className="quick-tools" aria-label="常用工具">
           <div className="section-heading">
             <h2>随手工具</h2>
-            <Link to="/tools">查看全部 <ArrowRight aria-hidden="true" /></Link>
+            <Link to="/tools">全部 <ArrowRight aria-hidden="true" /></Link>
           </div>
           <ul>
             {TOOLS.map((tool) => <li key={tool.id}><ToolLink tool={tool} /></li>)}
           </ul>
-          <Link to="/settings" className="preferences-link"><Settings2 aria-hidden="true" /><span>管理工资显示与工作时间</span><ArrowRight aria-hidden="true" /></Link>
         </aside>
       </div>
     </div>
