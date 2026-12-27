@@ -1,8 +1,8 @@
-import { FileCode, Link2, Lock, Share2 } from 'lucide-react';
+import { FileCode, Link2, KeyRound, Share } from 'lucide-react';
 
 export const TOOLS = [
-  { id: 'share-tool', title: '分享工具', description: '链接与二维码分享', icon: Share2, path: '/tools/share-tool' },
-  { id: 'password', title: '密码生成', description: '随机安全密码', icon: Lock, path: '/tools/password' },
-  { id: 'url-encoder', title: 'URL 编解码', description: '参数与链接转码', icon: Link2, path: '/tools/url-encoder' },
+  { id: 'share-tool', title: '分享工具', description: '生成链接与二维码', icon: Share, path: '/tools/share-tool' },
+  { id: 'password', title: '密码生成', description: '自定义随机密码长度', icon: KeyRound, path: '/tools/password' },
+  { id: 'url-encoder', title: 'URL 编解码', description: '转换参数值或完整链接', icon: Link2, path: '/tools/url-encoder' },
   { id: 'base64', title: 'Base64 编解码', description: '文本与 Base64 互转', icon: FileCode, path: '/tools/base64' },
 ];

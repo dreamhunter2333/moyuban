@@ -21,9 +21,9 @@ export default defineConfig({
       manifest: {
         name: '摸鱼办',
         short_name: '摸鱼办',
-        description: '摸鱼办 - 一个集成各种工具的在线网站',
-        theme_color: '#f3f3ea',
-        background_color: '#f3f3ea',
+        description: '摸鱼办 - 每日摸鱼日历、时间进度与实用工具',
+        theme_color: '#f5f5f7',
+        background_color: '#f5f5f7',
         display: 'standalone',
         icons: [
           {
@@ -57,7 +57,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': {
+      '^/(api/|docs$|openapi\\.json$)': {
         target: 'http://localhost:8000',
         changeOrigin: true,
       },

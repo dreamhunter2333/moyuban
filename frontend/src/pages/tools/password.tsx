@@ -32,7 +32,7 @@ export function PasswordPage() {
 
   return (
     <ToolLayout title="密码生成" className="max-w-lg">
-      <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); generateToken(); }}>
+      <form className="space-y-5" onSubmit={(event) => { event.preventDefault(); generateToken(); }}>
         <div className="space-y-2">
           <Label htmlFor="password-length">密码长度（8–64）</Label>
           <div className="flex items-center gap-4">
@@ -46,7 +46,7 @@ export function PasswordPage() {
               disabled={loading}
               value={length}
               onChange={(event) => setLength(event.target.value)}
-              className="w-20 shrink-0"
+              className="w-20 shrink-0 text-center font-semibold tabular-nums"
             />
             <Slider
               className="min-w-0 flex-1"
@@ -61,7 +61,7 @@ export function PasswordPage() {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button type="submit" disabled={loading}>
+          <Button className="w-full" type="submit" disabled={loading}>
             <RefreshCw className={loading ? 'animate-spin' : ''} aria-hidden="true" />
             {loading ? '生成中' : '生成密码'}
           </Button>
@@ -70,7 +70,7 @@ export function PasswordPage() {
         <div className="space-y-2">
           <Label htmlFor="password-result">生成结果</Label>
           <div className="flex gap-2">
-            <Input id="password-result" value={token} readOnly placeholder="生成的密码" className="min-w-0 font-mono" />
+            <Input id="password-result" value={token} readOnly placeholder="点击生成密码" className="min-w-0 font-mono tracking-wide" />
             <CopyButton copied={copied} onClick={() => copy(token)} disabled={!token} label="复制密码" copiedLabel="密码已复制" />
           </div>
         </div>

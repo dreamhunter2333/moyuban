@@ -1,63 +1,59 @@
 ---
-name: "摸鱼办 · 抹茶拿铁护眼工作台"
-description: "微暖淡茶基底、温润橄榄抹茶强调色、顶部半透明导航栏与全无衬线排版构成的护眼日常工具界面。"
+name: "摸鱼办 · 日历与工具"
+description: "采用 Apple 平台的导航、分组列表与系统排版，支持深浅外观和移动端安全区域。"
 colors:
-  background: "#f3f3ea"
-  foreground: "#252920"
-  card: "#fbfbf5"
-  card-foreground: "#252920"
-  popover: "#fbfbf5"
-  popover-foreground: "#252920"
-  primary: "#566d3c"
-  primary-foreground: "#fbfbf5"
-  secondary: "#e9eadc"
-  secondary-foreground: "#32382a"
-  muted: "#e9eadc"
-  muted-foreground: "#5e6553"
-  accent: "#e6ecd9"
-  accent-foreground: "#374824"
-  destructive: "#b93838"
-  destructive-foreground: "#fbfbf5"
-  border: "#dfe1d1"
-  input: "#c9ccb7"
-  ring: "#566d3c"
-  success: "#446b39"
-  warning: "#9a6b25"
-  link: "#4c6334"
-  dark-background: "#161813"
-  dark-foreground: "#e6e9de"
-  dark-card: "#1e211a"
-  dark-card-foreground: "#e6e9de"
-  dark-popover: "#24281f"
-  dark-popover-foreground: "#e6e9de"
-  dark-primary: "#9cb87b"
-  dark-primary-foreground: "#161f0d"
-  dark-secondary: "#262a21"
-  dark-secondary-foreground: "#dce0d2"
-  dark-muted: "#262a21"
-  dark-muted-foreground: "#a0a894"
-  dark-accent: "#293320"
-  dark-accent-foreground: "#c7dca9"
-  dark-destructive: "#e07b7b"
-  dark-destructive-foreground: "#261010"
-  dark-border: "#303629"
-  dark-input: "#414a38"
-  dark-ring: "#9cb87b"
-  dark-success: "#8fbe7a"
-  dark-warning: "#d9b56c"
-  dark-link: "#a9c489"
+  background: "#f5f5f7"
+  foreground: "#1d1d1f"
+  card: "#ffffff"
+  card-foreground: "#1d1d1f"
+  popover: "#ffffff"
+  popover-foreground: "#1d1d1f"
+  primary: "#0068d7"
+  primary-foreground: "#ffffff"
+  secondary: "#ecedf2"
+  secondary-foreground: "#262629"
+  muted: "#ecedf2"
+  muted-foreground: "#63636c"
+  accent: "#e6f1ff"
+  accent-foreground: "#0058ba"
+  destructive: "#c62428"
+  destructive-foreground: "#ffffff"
+  border: "#e3e4e9"
+  input: "#c9cbd3"
+  ring: "#007aff"
+  success: "#188348"
+  warning: "#9b5c00"
+  link: "#0066cc"
+  dark-background: "#101013"
+  dark-foreground: "#f5f5f7"
+  dark-card: "#1c1c1f"
+  dark-card-foreground: "#f5f5f7"
+  dark-popover: "#29292c"
+  dark-popover-foreground: "#f5f5f7"
+  dark-primary: "#64aeff"
+  dark-primary-foreground: "#051d35"
+  dark-secondary: "#303035"
+  dark-secondary-foreground: "#f5f5f7"
+  dark-muted: "#2b2b30"
+  dark-muted-foreground: "#aeafb9"
+  dark-accent: "#183755"
+  dark-accent-foreground: "#b2d6ff"
+  dark-destructive: "#ff726b"
+  dark-destructive-foreground: "#20090a"
+  dark-border: "#353539"
+  dark-input: "#56565b"
+  dark-ring: "#64aeff"
+  dark-success: "#57d685"
+  dark-warning: "#ffb340"
+  dark-link: "#72b8ff"
 typography:
-  sans: '"Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
-  mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace'
+  sans: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif'
+  mono: 'ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace'
 ---
 
-# 摸鱼办 · 抹茶拿铁护眼工作台设计规范
+# 摸鱼办设计规范
 
-## 视觉方向
-
-面向中文日常提醒与轻量实用工具的护眼现代工作台界面（POC 4 · 抹茶拿铁）：
-
-- **色彩策略**：兼具暖纸低蓝光与绿植护眼的低眩光色系。浅色以微暖淡茶底（`#f3f3ea`）和乳白卡片（`#fbfbf5`）降低屏幕刺眼感，搭配温润橄榄抹茶绿（`#566d3c`）；深色采用低反差暖苔深灰（`#161813` / `#1e211a`）与柔和芽绿（`#9cb87b`），长时间盯屏松弛护眼，正文与控件边界满足 WCAG AA 对比度标准。
-- **排版体系**：全站统一现代无衬线字体，移除宋体标题；数字与时间进度启用 `tabular-nums`，代码与密码等数据使用等宽字体。
-- **布局骨架**：顶部半透明毛玻璃导航栏（`max-width: 72rem`）+ 居中工作区；移除与顶部导航重复的一级页面大字标题，首屏内容直达；首页桌面端采用「左侧 Markdown 摸鱼日历阅读面板 + 右侧 Sticky 随手工具面板」双栏结构，移动端保持工具快捷入口常驻可见。
-- **表面与层级**：统一采用 1px 细腻边框、`16px` 卡片圆角与极轻环境阴影；支持深浅双主题与高对比度模式（`forced-colors`）。
+- **导航**　桌面使用顶部标签栏，窄屏使用悬浮底部标签栏。日历与工具集始终可直接打开。半透明材质用于导航，正文使用实色背景。参考 Apple 的[材质](https://developer.apple.com/design/human-interface-guidelines/materials)和[标签栏](https://developer.apple.com/design/human-interface-guidelines/tab-bars)指南。
+- **首页**　桌面采用日历和随手工具双栏，窄屏按阅读顺序排列。日历标题、复制和设置共用一行工具栏，实时时钟仅在时间进度页显示。正文直接渲染接口 Markdown，标题和列表仅使用通用排版。
+- **层级**　使用系统无衬线字体、蓝色操作项和中性灰辅助文字。时间与进度采用等宽数字，密码和编码使用等宽字体。工具图标在不同入口保持一致。
+- **交互**　相关选项放入同一个圆角分组，用细线分隔。互斥模式使用分段控件，布尔设置使用开关。主要操作高度为 44px，支持键盘焦点、减少动态效果、降低透明度和强制颜色模式。

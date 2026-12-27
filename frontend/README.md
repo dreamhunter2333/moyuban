@@ -16,19 +16,19 @@
 
 ```bash
 # 安装依赖
-pnpm install
+bun install --frozen-lockfile
 
 # 启动开发服务器
-pnpm dev
+bun run dev
 
 # 构建生产版本
-pnpm build
+bun run build
 
 # 预览生产版本
-pnpm preview
+bun run preview
 
 # 代码检查
-pnpm lint
+bun run lint
 ```
 
 ## 功能
