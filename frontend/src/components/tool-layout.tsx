@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PageHeading } from '@/components/page-heading';
@@ -17,18 +17,18 @@ export function ToolLayout({ title, className, actions, children }: ToolLayoutPr
   const navigate = useNavigate();
 
   return (
-    <div className={cn('page-content tool-workspace', className)}>
+    <div className={cn('tool-workspace', className)}>
       <PageHeading
         title={title}
         actions={actions}
         leading={
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             onClick={() => navigate('/tools')}
             aria-label="返回工具列表"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ChevronLeft className="h-5 w-5" />
           </Button>
         }
       />

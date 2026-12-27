@@ -6,7 +6,7 @@ import { Share2, Edit3, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useClipboard, useIsMobile } from '@/hooks';
+import { useClipboard } from '@/hooks';
 import { ToolLayout } from '@/components/tool-layout';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -45,7 +45,6 @@ export function ShareToolPage() {
 
   const [showShare, setShowShare] = useState(false);
   const { copied, copy } = useClipboard();
-  const isMobile = useIsMobile();
 
   const shareUrl = useMemo(() => {
     if (!content) return '';
@@ -58,11 +57,7 @@ export function ShareToolPage() {
 
   const handleShare = () => {
     if (!content) return;
-    const compressed = LZString.compressToEncodedURIComponent(content);
-    setSearchParams({
-      content: compressed,
-      contentType,
-    });
+    setSearchParams(new URL(shareUrl).searchParams);
     setShowShare(true);
     copy(shareUrl);
   };
@@ -71,19 +66,14 @@ export function ShareToolPage() {
     switch (contentType) {
       case 'html':
         return (
-          <div
-            className="markdown-content"
-            dangerouslySetInnerHTML={{ __html: content }}
-          />
+          <iframe title="HTML 预览" sandbox="" srcDoc={content} className="h-72 w-full rounded-xl bg-white" />
         );
       case 'markdown':
         return <MarkdownContent>{content}</MarkdownContent>;
       default:
-        return <pre className="whitespace-pre-wrap font-mono text-sm">{content}</pre>;
+        return <pre className="whitespace-pre-wrap wrap-anywhere font-mono text-sm">{content}</pre>;
     }
   };
-
-  const qrSize = isMobile ? Math.min(window.innerWidth - 80, 200) : 200;
 
   return (
     <ToolLayout
@@ -96,7 +86,7 @@ export function ShareToolPage() {
       }
     >
       <div className="space-y-4">
-        <Tabs value={contentType} onValueChange={(v) => setContentType(v as ContentType)}>
+        <Tabs value={contentType} onValueChange={(v) => { setContentType(v as ContentType); setShowShare(false); }}>
           <TabsList aria-label="内容类型" className="grid w-full grid-cols-3 group-data-horizontal/tabs:h-auto">
             <TabsTrigger value="text" className="min-h-11">纯文本</TabsTrigger>
             <TabsTrigger value="html" className="min-h-11">HTML</TabsTrigger>
@@ -109,31 +99,33 @@ export function ShareToolPage() {
             <Textarea
               id="share-content"
               value={content}
-              onChange={(e) => setContent(e.target.value)}
-              placeholder="输入要分享的内容..."
+              onChange={(e) => { setContent(e.target.value); setShowShare(false); }}
+              placeholder="输入要分享的内容…"
               rows={6}
-              className="min-h-40 font-mono"
+              className="min-h-56 font-mono"
             />
           </div>
         ) : (
-          <div>
+          <div className="min-h-56 rounded-xl bg-muted/50 p-4">
             {content ? renderContent() : <span className="text-muted-foreground">暂无内容</span>}
           </div>
         )}
-        {content && (
-          <div className="space-y-3">
-            <Button onClick={handleShare}><Share2 aria-hidden="true" />{copied ? '链接已复制' : '生成分享链接'}</Button>
-            {showShare && (
-              <>
-                <div className="flex gap-2">
-                  <Input value={shareUrl} readOnly aria-label="分享链接" className="min-w-0 font-mono" />
-                  <CopyButton copied={copied} onClick={() => copy(shareUrl)} label="复制分享链接" copiedLabel="分享链接已复制" />
+        <div className="space-y-4">
+          <Button className="w-full sm:w-auto" disabled={!content} onClick={handleShare}><Share2 aria-hidden="true" />{showShare && copied ? '链接已复制' : '生成分享链接'}</Button>
+          {showShare && (
+            <>
+              <div className="flex gap-2">
+                <Input value={shareUrl} readOnly aria-label="分享链接" className="min-w-0 font-mono" />
+                <CopyButton copied={copied} onClick={() => copy(shareUrl)} label="复制分享链接" copiedLabel="分享链接已复制" />
+              </div>
+              {shareUrl.length <= 2953 ? (
+                <div className="mx-auto w-fit max-w-full rounded-xl bg-white p-4">
+                  <QRCodeSVG className="h-auto max-w-full" value={shareUrl} size={200} marginSize={4} />
                 </div>
-                <div className="w-fit rounded-md bg-white p-3"><QRCodeSVG value={shareUrl} size={qrSize} /></div>
-              </>
-            )}
-          </div>
-        )}
+              ) : <p className="text-sm text-muted-foreground">内容过长，无法生成二维码，请复制链接分享。</p>}
+            </>
+          )}
+        </div>
       </div>
     </ToolLayout>
   );

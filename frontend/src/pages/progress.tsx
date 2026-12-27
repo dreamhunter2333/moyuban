@@ -1,338 +1,92 @@
-import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Input } from '@/components/ui/input';
-import { Checkbox } from '@/components/ui/checkbox';
+import { useState } from 'react';
 import { Settings, X } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import { PageHeading } from '@/components/page-heading';
+import { WorkSettings } from '@/components/work-settings';
 import { useAppStore } from '@/store';
-import { cn } from '@/lib/utils';
-import { SalarySettings } from '@/components/salary-settings';
+import { useNow } from '@/hooks';
+import { getPeriods } from '@/lib/periods';
 
 interface ProgressItemProps {
   title: string;
   value: number;
-  description?: string;
-  extra?: React.ReactNode;
+  description: string;
+  color: string;
 }
 
-function ProgressItem({ title, value, description, extra }: ProgressItemProps) {
-  const getColor = (v: number) => {
-    if (v >= 85) return 'bg-success';
-    if (v >= 65) return 'bg-primary';
-    return 'bg-primary/80';
-  };
-
+function ProgressItem({ title, value, description, color }: ProgressItemProps) {
   return (
-    <Card>
-      <CardHeader className="pb-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <CardTitle className="text-[0.9375rem] font-semibold tracking-tight">{title}</CardTitle>
-          <span className="font-mono text-lg font-semibold tabular-nums text-foreground">
-            {value.toFixed(1)}%
-          </span>
-        </div>
-        {description && (
-          <p className="text-xs text-muted-foreground">{description}</p>
-        )}
-      </CardHeader>
-      <CardContent>
-        <Progress
-          aria-label={title}
-          value={value}
-          className="h-2"
-          indicatorClassName={cn(getColor(value))}
-        />
-        {extra && <div className="mt-3 text-xs text-muted-foreground tabular-nums">{extra}</div>}
-      </CardContent>
-    </Card>
-  );
-}
-
-const WEEKDAYS = [
-  { value: 1, label: '周一' },
-  { value: 2, label: '周二' },
-  { value: 3, label: '周三' },
-  { value: 4, label: '周四' },
-  { value: 5, label: '周五' },
-  { value: 6, label: '周六' },
-  { value: 7, label: '周日' },
-];
-
-function SettingsPanel({ onClose }: { onClose: () => void }) {
-  const { progressSettings, setProgressSettings } = useAppStore();
-
-  const handleWorkdayChange = (day: number, checked: boolean) => {
-    const newWorkdays = checked
-      ? [...progressSettings.workdays, day].sort((a, b) => a - b)
-      : progressSettings.workdays.filter((d) => d !== day);
-    setProgressSettings({ workdays: newWorkdays });
-  };
-
-  return (
-    <Card id="progress-settings" className="mb-6" role="region" aria-labelledby="progress-settings-title">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle id="progress-settings-title">设置</CardTitle>
-          <Button variant="ghost" size="icon" onClick={onClose} aria-label="关闭设置">
-            <X className="h-5 w-5" />
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        <SalarySettings />
-
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">工作日</legend>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {WEEKDAYS.map(({ value, label }) => (
-              <div key={value} className="flex items-center space-x-2">
-                <Checkbox
-                  id={`workday-${value}`}
-                  checked={progressSettings.workdays.includes(value)}
-                  onCheckedChange={(checked) => handleWorkdayChange(value, checked === true)}
-                />
-                <Label htmlFor={`workday-${value}`} className="min-h-11 cursor-pointer">
-                  {label}
-                </Label>
-              </div>
-            ))}
-          </div>
-        </fieldset>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="workStartHour">上班时间</Label>
-            <Input
-              id="workStartHour"
-              type="number"
-              min={0}
-              max={12}
-              value={progressSettings.workStartHour}
-              onChange={(e) => setProgressSettings({ workStartHour: Number(e.target.value) })}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="workEndHour">下班时间</Label>
-            <Input
-              id="workEndHour"
-              type="number"
-              min={12}
-              max={23}
-              value={progressSettings.workEndHour}
-              onChange={(e) => setProgressSettings({ workEndHour: Number(e.target.value) })}
-            />
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="salary">日薪 (元)</Label>
-          <Input
-            id="salary"
-            type="number"
-            min={0}
-            value={progressSettings.salary}
-            onChange={(e) => setProgressSettings({ salary: Number(e.target.value) })}
-          />
-        </div>
-      </CardContent>
-    </Card>
+    <div className="space-y-2.5 py-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-base font-semibold">{title}</h2>
+        <span className="text-lg font-semibold tabular-nums">{value.toFixed(1)}%</span>
+      </div>
+      <Progress aria-label={title} value={value} className={`h-2 ${color}`} indicatorClassName="bg-current" />
+      <p className="text-[13px] text-muted-foreground tabular-nums">{description}</p>
+    </div>
   );
 }
 
 export function ProgressPage() {
-  const progressSettings = useAppStore((state) => state.progressSettings);
-  const [now, setNow] = useState(new Date());
+  const { workStartHour, workEndHour, salary, workdays } = useAppStore((state) => state.progressSettings);
   const [showSettings, setShowSettings] = useState(false);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setNow(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Today's progress
-  const dayProgress = (() => {
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
-    return ((hours * 60 + minutes) / (24 * 60)) * 100;
-  })();
-
-  // Work time progress
-  const workProgress = (() => {
-    const { workStartHour, workEndHour, salary, workdays } = progressSettings;
-    const dayOfWeek = now.getDay() || 7; // 转换为 1-7，周日为7
-    const isWorkday = workdays.includes(dayOfWeek);
-
-    // 如果不是工作日
-    if (!isWorkday) {
-      return { progress: 0, earned: 0, status: '休息日' };
-    }
-
-    const currentHour = now.getHours();
-
-    if (currentHour < workStartHour) {
-      return { progress: 0, earned: 0, status: '未开始' };
-    }
-    if (currentHour >= workEndHour) {
-      return { progress: 100, earned: salary, status: '已下班' };
-    }
-
-    // 使用精确的时间戳计算
-    const workStartTime = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate(),
-      workStartHour,
-      0,
-      0
-    ).getTime();
-    const workEndTime = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate(),
-      workEndHour,
-      0,
-      0
-    ).getTime();
-    const currentTime = now.getTime();
-
-    const progress = ((currentTime - workStartTime) / (workEndTime - workStartTime)) * 100;
-    const earned = (progress * salary) / 100;
-
-    return { progress, earned, status: '工作中' };
-  })();
-
-  // Week progress
-  const weekProgress = (() => {
-    const weekday = now.getDay() === 0 ? 6 : now.getDay() - 1; // 周日为6，周一为0
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
-    return ((weekday * 24 * 60 + hours * 60 + minutes) / (7 * 24 * 60)) * 100;
-  })();
-
-  // Workdays progress
-  const workdaysProgress = (() => {
-    const { workdays } = progressSettings;
-    if (workdays.length === 0) return 0;
-
-    const currentDayOfWeek = now.getDay();
-    const passedWorkdays = workdays.filter((day) => day < currentDayOfWeek).length;
-
-    let passedWorkdaysTime = passedWorkdays * 24 * 60;
-
-    // 如果今天是工作日，加上今天已过去的时间
-    if (workdays.includes(currentDayOfWeek)) {
-      passedWorkdaysTime += now.getHours() * 60 + now.getMinutes();
-    }
-
-    const progress = (passedWorkdaysTime / (workdays.length * 24 * 60)) * 100;
-    return Math.min(progress, 100);
-  })();
-
-  // Month progress
-  const monthProgress = (() => {
-    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-    const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1).getTime();
-    const currentTime = now.getTime();
-
-    const passedDays = Math.floor((currentTime - monthStart) / (24 * 60 * 60 * 1000));
-    const totalDays = Math.floor((nextMonthStart - monthStart) / (24 * 60 * 60 * 1000));
-    const progress = ((currentTime - monthStart) / (nextMonthStart - monthStart)) * 100;
-
-    return {
-      progress,
-      current: passedDays,
-      total: totalDays,
-    };
-  })();
-
-  // Year progress
-  const yearProgress = (() => {
-    const yearStart = new Date(now.getFullYear(), 0, 1).getTime();
-    const nextYearStart = new Date(now.getFullYear() + 1, 0, 1).getTime();
-    const currentTime = now.getTime();
-
-    const passedDays = Math.floor((currentTime - yearStart) / (24 * 60 * 60 * 1000));
-    const totalDays = Math.floor((nextYearStart - yearStart) / (24 * 60 * 60 * 1000));
-    const progress = ((currentTime - yearStart) / (nextYearStart - yearStart)) * 100;
-
-    return {
-      progress,
-      current: passedDays,
-      total: totalDays,
-    };
-  })();
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('zh-CN', { hour12: false });
-  };
+  const now = useNow();
+  const periods = getPeriods(now);
+  const weekday = now.getDay() || 7;
+  const workingToday = workdays.includes(weekday);
+  const passedDays = workdays.filter((day) => day < weekday).length;
+  const weekValue = workdays.length
+    ? (passedDays * 100 + (workingToday ? periods.day.value : 0)) / workdays.length
+    : 0;
+  const start = new Date(now).setHours(workStartHour, 0, 0, 0);
+  const end = new Date(now).setHours(workEndHour, 0, 0, 0);
+  const worked = workingToday && end > start
+    ? Math.min(1, Math.max(0, (now.getTime() - start) / (end - start)))
+    : 0;
+  function workStatus() {
+    if (!workingToday) return '休息日';
+    if (now.getTime() < start) return '未开始';
+    return worked === 1 ? '已下班' : '工作中';
+  }
 
   return (
-    <div className="page-content">
-      <h1 className="sr-only">时间进度</h1>
-      <div className="mb-5 flex items-center justify-end gap-2.5">
-        <Badge variant="secondary" className="font-mono text-sm tabular-nums px-3 py-1.5 rounded-lg">
-          {formatTime(now)}
-        </Badge>
-        <Button
-          variant="outline"
-          onClick={() => setShowSettings(!showSettings)}
-          aria-expanded={showSettings}
-          aria-controls="progress-settings"
-        >
-          <Settings className="h-4 w-4" aria-hidden="true" />
-          设置
-        </Button>
-      </div>
-
-      {showSettings && <SettingsPanel onClose={() => setShowSettings(false)} />}
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <ProgressItem
-          title="今日进度"
-          value={dayProgress}
-          description={`${now.toLocaleDateString('zh-CN', { weekday: 'long' })}`}
-        />
-
-        <ProgressItem
-          title="工作时间进度"
-          value={workProgress.progress}
-          description={`${progressSettings.workStartHour}:00 - ${progressSettings.workEndHour}:00`}
-          extra={
-            <div className="flex justify-between">
-              <span>状态: {workProgress.status}</span>
-              <span>已赚: ¥{workProgress.earned.toFixed(2)}</span>
+    <div className="mx-auto max-w-4xl">
+      <PageHeading
+        title="时间进度"
+        actions={
+          <Button variant="outline" onClick={() => setShowSettings(!showSettings)} aria-expanded={showSettings} aria-controls="progress-settings">
+            {showSettings ? <X /> : <Settings />}
+            {showSettings ? '收起设置' : '设置'}
+          </Button>
+        }
+      />
+      {showSettings && (
+        <section id="progress-settings" aria-label="进度设置" className="mb-8">
+          <WorkSettings />
+        </section>
+      )}
+      <div className="grid gap-5 md:grid-cols-2">
+        <Card className="py-0">
+          <CardContent className="grid h-full divide-y divide-border md:grid-rows-4">
+            <div className="py-5">
+              <time className="block text-4xl font-semibold tracking-tight tabular-nums">{now.toLocaleTimeString('zh-CN', { hourCycle: 'h23' })}</time>
+              <p className="mt-2 text-muted-foreground">{now.toLocaleDateString('zh-CN', { dateStyle: 'full' })}</p>
             </div>
-          }
-        />
-
-        <ProgressItem
-          title="本周进度"
-          value={weekProgress}
-        />
-
-        <ProgressItem
-          title="工作日进度"
-          value={workdaysProgress}
-          description={`工作日: ${progressSettings.workdays.map((d) => ['日', '一', '二', '三', '四', '五', '六'][d % 7]).join('、')}`}
-        />
-
-        <ProgressItem
-          title="本月进度"
-          value={monthProgress.progress}
-          description={`${now.getMonth() + 1}月 (${monthProgress.current}/${monthProgress.total} 天)`}
-        />
-
-        <ProgressItem
-          title="本年进度"
-          value={yearProgress.progress}
-          description={`${now.getFullYear()}年 (${yearProgress.current}/${yearProgress.total} 天)`}
-        />
+            <ProgressItem title="工作时间" value={worked * 100} color="text-blue-500" description={`${workStartHour}:00 – ${workEndHour}:00 · ${workStatus()}`} />
+            <ProgressItem title="本周工作日" value={weekValue} color="text-teal-500" description={workdays.map((d) => '周' + '日一二三四五六'[d % 7]).join('、') || '未选择工作日'} />
+            <div className="flex items-center justify-between gap-2 py-5">
+              <span className="font-medium">今日已赚</span>
+              <span className="min-w-0 text-xl font-semibold text-success tabular-nums wrap-anywhere">¥{(worked * salary).toFixed(2)}</span>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="py-0">
+          <CardContent className="grid h-full divide-y divide-border md:grid-rows-4">
+            {Object.values(periods).map((period) => <ProgressItem key={period.title} {...period} />)}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

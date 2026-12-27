@@ -17,7 +17,7 @@ web
 ## Capabilities and Constraints
 
 - 前端采用 Bun、Vite、React、TypeScript 和 shadcn/ui，支持深浅主题、响应式布局与 PWA。
-- 后端采用 FastAPI，依赖升级已单独提交；本轮仅重构前端及升级前端依赖，保持已有业务逻辑和 API 返回格式。
+- 后端采用 FastAPI，升级依赖时保持 API 参数和返回格式兼容。
 - 首页和分享工具继续使用 react-markdown 与 remark-gfm，不更换 Markdown 渲染链路。
 - 首页直接渲染接口返回的 Markdown 原文，不根据业务标题、段落位置或列表顺序拆分内容，不硬编码工资、假期或倒计时数据。
 - 保留现有工具：内容分享、密码生成、URL 编解码、Base64 编解码。

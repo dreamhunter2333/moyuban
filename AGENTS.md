@@ -6,7 +6,7 @@
 
 **摸鱼办**（`https://moyu.awsl.icu`）是一个面向中文用户的在线日常提醒与轻量工具网站，包含每日摸鱼日历/倒计时、进度追踪以及实用工具集（密码生成、URL/Base64 编解码、内容分享），同时对外提供 Markdown / 纯文本 / JSON 格式的消息 API。
 
-- **前端**：Bun (`1.4.4`) + Vite 8 + React 19 + TypeScript 6 + Tailwind CSS v4 + shadcn/ui + PWA（位于 `frontend/`）
+- **前端**：Bun (`1.5.0`) + Vite 8 + React 19 + TypeScript 6 + Tailwind CSS v4 + shadcn/ui + PWA（位于 `frontend/`）
 - **后端**：Python 3.13 + FastAPI（入口 `main.py`，路由位于 `router/`）
 - **部署**：推送至 GitHub `main` 分支触发 Vercel 自动部署（配置见 `vercel.json`）
 

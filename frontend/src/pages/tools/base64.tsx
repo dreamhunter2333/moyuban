@@ -8,5 +8,5 @@ function decode(value: string) {
 }
 
 export function Base64Page() {
-  return <TextConverter title="Base64 编码/解码" encodedLabel="Base64" encode={Base64.encode} decode={decode} />;
+  return <TextConverter title="Base64 编解码" encodedLabel="Base64" encode={Base64.encode} decode={decode} />;
 }

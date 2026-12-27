@@ -21,7 +21,7 @@
 
 ## 本地开发
 
-使用 Bun 1.4.4、Node.js 24 和 Python 3.13。在仓库根目录启动后端：
+使用 Bun 1.5.0、Node.js 26 和 Python 3.13。在仓库根目录启动后端：
 
 ```sh
 python3 -m venv .venv

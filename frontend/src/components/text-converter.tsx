@@ -68,7 +68,7 @@ export function TextConverter({ title, encodedLabel, encode, decode, options }: 
               autoCapitalize="none"
               spellCheck={false}
               rows={4}
-              className="min-h-32 font-mono"
+              className="min-h-28 font-mono sm:min-h-56"
             />
           </div>
           <div className="min-w-0 space-y-2">
@@ -89,15 +89,15 @@ export function TextConverter({ title, encodedLabel, encode, decode, options }: 
               autoCapitalize="none"
               spellCheck={false}
               rows={4}
-              className="min-h-32 font-mono"
+              className="min-h-28 font-mono sm:min-h-56"
             />
           </div>
         </div>
         {error && <p id="converter-error" role="alert" className="text-sm text-destructive">{error === 'source' ? '编码失败，请检查原文。' : `解码失败，请检查${encodedLabel}格式。`}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" disabled={!source}><ArrowRight aria-hidden="true" />编码</Button>
-          <Button type="button" variant="outline" disabled={!encoded} onClick={() => convert(false)}><ArrowLeft aria-hidden="true" />解码</Button>
-          <Button type="button" variant="ghost" className="ms-auto" disabled={!source && !encoded} onClick={clear}><RotateCcw aria-hidden="true" />清空</Button>
+          <Button className="max-sm:px-3" type="submit" disabled={!source}><ArrowRight className="max-sm:rotate-90" aria-hidden="true" />编码</Button>
+          <Button type="button" variant="outline" className="max-sm:px-3" disabled={!encoded} onClick={() => convert(false)}><ArrowLeft className="max-sm:rotate-90" aria-hidden="true" />解码</Button>
+          <Button type="button" variant="ghost" className="ms-auto max-sm:px-2" disabled={!source && !encoded} onClick={clear}><RotateCcw aria-hidden="true" />清空</Button>
         </div>
       </form>
     </ToolLayout>

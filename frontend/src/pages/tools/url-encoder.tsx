@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TextConverter } from '@/components/text-converter';
 
 export function UrlEncoderPage() {
@@ -6,22 +7,17 @@ export function UrlEncoderPage() {
 
   return (
     <TextConverter
-      title="URL 编码/解码"
+      title="URL 编解码"
       encodedLabel="URL 编码文本"
       encode={component ? encodeURIComponent : encodeURI}
       decode={component ? decodeURIComponent : decodeURI}
       options={
-        <fieldset className="flex flex-wrap gap-x-5">
-          <legend className="sr-only">编码范围</legend>
-          <label className="flex min-h-12 cursor-pointer items-center gap-2 text-sm">
-            <input type="radio" name="url-mode" value="component" checked={component} onChange={() => setComponent(true)} />
-            参数值
-          </label>
-          <label className="flex min-h-12 cursor-pointer items-center gap-2 text-sm">
-            <input type="radio" name="url-mode" value="uri" checked={!component} onChange={() => setComponent(false)} />
-            完整 URL
-          </label>
-        </fieldset>
+        <Tabs value={component ? 'component' : 'uri'} onValueChange={(v) => setComponent(v === 'component')}>
+          <TabsList aria-label="编码范围" className="grid w-full grid-cols-2 group-data-horizontal/tabs:h-auto">
+            <TabsTrigger value="component" className="min-h-11">参数值</TabsTrigger>
+            <TabsTrigger value="uri" className="min-h-11">完整 URL</TabsTrigger>
+          </TabsList>
+        </Tabs>
       }
     />
   );

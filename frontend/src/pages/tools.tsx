@@ -1,11 +1,12 @@
+import { PageHeading } from '@/components/page-heading';
 import { TOOLS } from '@/lib/tools';
 import { ToolLink } from '@/components/tool-link';
 
 export function ToolsPage() {
   return (
-    <div className="page-content tool-workspace">
-      <h1 className="sr-only">工具集</h1>
-      <div className="tools-index">
+    <div className="mx-auto max-w-2xl">
+      <PageHeading title="工具集" />
+      <div className="panel tools-index overflow-hidden">
         {TOOLS.map((tool) => (
           <ToolLink key={tool.id} tool={tool} />
         ))}

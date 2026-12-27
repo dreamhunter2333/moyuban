@@ -1,4 +1,4 @@
-fastapi==0.168.3
+fastapi==0.168.5
 uvicorn==0.58.0
 python-dateutil==4.0.0
 pydantic==2.14.4
